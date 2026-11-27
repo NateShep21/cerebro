@@ -1,0 +1,325 @@
+/* Mobile parity, safe areas, PWA chrome, twin-sticks, install prompt */
+
+html, body {
+  min-height: 100%;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.splash,
+.app {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+.splash {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* typable fields stay at least 16px so iOS Safari does not zoom */
+.hub-search input,
+.filters input,
+.filters select,
+.terminal-field input,
+#scan-input,
+#hub-search,
+#roster-search,
+#code-input,
+#login-user,
+#login-pass {
+  font-size: 16px;
+  autocapitalize: off;
+}
+
+.terminal-field input,
+#code-input,
+#login-user,
+#login-pass,
+#scan-input,
+#hub-search,
+#roster-search {
+  min-height: 44px;
+}
+
+/* tap targets */
+.hum-btn,
+.clear-btn,
+.hub-search-btn,
+.enter-btn,
+#back-btn,
+#danger-pause,
+#danger-quit,
+.splash-login {
+  min-height: 44px;
+}
+
+.card,
+.pick-card,
+.hub-btn,
+.archive-slot,
+.team-slot {
+  min-height: 44px;
+}
+
+/* hover look also on press / focus for touch */
+.hub-btn:active,
+.card:active,
+.pick-card:active,
+.clear-btn:active,
+.hub-search-btn:active,
+.enter-btn:active,
+.archive-slot:active,
+.leg-toggle:active {
+  border-color: var(--cyan);
+}
+
+.hub-btn:active,
+.hub-btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+}
+
+/* no horizontal overflow on typical iPhone widths */
+@media (max-width: 430px) {
+  body { overflow-x: hidden; }
+  .hub-menu { width: 100%; }
+  .hub-btn { width: 100%; max-width: 100%; }
+  .dossier { width: min(780px, 100%); max-height: min(92dvh, 920px); }
+  .view, .view-feature, .view-roster { padding-inline: 12px; }
+  .danger-hud { gap: 8px 10px; font-size: 0.7rem; }
+  #danger-pause, #danger-quit { min-width: 44px; }
+  .team-slots { grid-template-columns: repeat(2, 1fr); }
+  .topbar { padding-left: 12px; padding-right: 12px; }
+}
+
+/* modal / gate: scrollable, clear of the keyboard and notch */
+.modal {
+  padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  align-items: start;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dossier {
+  max-height: min(92dvh, 920px);
+}
+.gate-modal {
+  align-items: start;
+  overflow: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+.gate-modal .gate-card {
+  margin-top: 8vh;
+  margin-bottom: 24px;
+}
+
+body.is-locked { overflow: hidden; overscroll-behavior: none; }
+
+/* Danger Room play: lock page scroll / zoom / pull-to-refresh */
+body.is-danger-play {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+body.is-danger-play .danger-stage,
+body.is-danger-play #danger-canvas,
+body.is-danger-play .danger-touch {
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#danger-canvas { touch-action: none; }
+
+.danger-touch {
+  inset: auto 8px max(8px, env(safe-area-inset-bottom, 0px)) 8px;
+  gap: 16px;
+}
+.danger-touch.twin-stick {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.danger-touch.twin-stick[hidden] { display: none !important; }
+
+.stick {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stick-base {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background: rgba(0, 12, 22, 0.55);
+  position: relative;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.12) inset;
+}
+.stick-knob {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 229, 255, 0.75);
+  box-shadow: 0 0 12px var(--cyan-glow);
+  pointer-events: none;
+}
+.stick-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan-soft);
+  text-shadow: 0 1px 4px #000;
+}
+
+@media (pointer: coarse) {
+  .danger-touch.twin-stick:not([hidden]) { display: flex; }
+}
+
+/* Team Builder ghost */
+.team-ghost {
+  position: fixed;
+  z-index: 5000;
+  pointer-events: none;
+  opacity: 0.92;
+  width: 120px;
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 0 20px var(--cyan-glow);
+}
+.team-slot.is-drop-target {
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan-glow);
+}
+.pick-card.is-dragging { opacity: 0.45; }
+
+/* World Scan pan/zoom */
+.scan-map-wrap {
+  touch-action: none;
+  overflow: hidden;
+  position: relative;
+  overscroll-behavior: none;
+}
+#scan-map {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Install / sound / konami chrome */
+.sound-hint,
+.install-banner,
+.ios-install-tip,
+.konami-ba {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5000;
+  width: min(440px, calc(100% - 24px));
+  background: rgba(6, 14, 22, 0.94);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px var(--cyan-glow);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.sound-hint {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cyan-soft);
+  cursor: pointer;
+}
+.install-banner,
+.ios-install-tip {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.install-banner p,
+.ios-install-tip p {
+  margin: 0;
+  flex: 1 1 180px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+.install-banner[hidden],
+.ios-install-tip[hidden],
+.sound-hint[hidden],
+.konami-ba[hidden] { display: none !important; }
+
+.konami-ba {
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+  width: auto;
+}
+.konami-ba button {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+  background: rgba(0, 20, 30, 0.9);
+  color: var(--cyan-soft);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.hub-btn-install[hidden],
+.splash-install[hidden] { display: none !important; }
+
+.splash-install {
+  appearance: none;
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--cyan-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 2px;
+}
+.splash-install:hover,
+.splash-install:active,
+.splash-install:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* standalone: hide browser-only tips automatically via JS; tighten chrome */
+@media (display-mode: standalone) {
+  .ios-install-tip { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-btn:active { transform: none; }
+  .stick-knob { transition: none; }
+}

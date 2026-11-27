@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Unofficial X-Men fan site. Cerebro archive of mutant fact files. Not affiliated with Marvel.">
+  <meta name="theme-color" content="#03060c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cerebro">
+  <title>Cerebro Archive — Unofficial Fan Site</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="splash/2868x1320.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2622x1206.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2796x1290.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2556x1179.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2532x1170.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2778x1284.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2688x1242.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2436x1125.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/1792x828.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/1334x750.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2208x1242.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2732x2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2388x1668.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2360x1640.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="apple-touch-startup-image" href="splash/2160x1620.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/secrets.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to archive</a>
+
+  <!-- SPLASH -->
+  <section id="splash" class="splash" aria-label="Cerebro access gate">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <svg class="splash-x" viewBox="0 0 200 200" aria-hidden="true">
+      <use href="#emblem-x"></use>
+    </svg>
+    <p class="splash-kicker">Cerebro system // access gate</p>
+    <h1 class="splash-title">Mutant Archive</h1>
+    <p class="splash-sub">Authorisation required</p>
+    <button type="button" id="enter-btn" class="enter-btn">Enter</button>
+    <p class="splash-hint">Press Enter or click to proceed</p>
+    <button type="button" id="splash-login-btn" class="splash-login">Identify yourself</button>
+    <button type="button" id="splash-install-btn" class="splash-install" hidden>Install app</button>
+  </section>
+
+  <!-- Hidden original emblem definition (bold X in a targeting circle — not the official Marvel logo) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="emblem-x" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+        <circle cx="100" cy="100" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <line x1="100" y1="8" x2="100" y2="22"/>
+          <line x1="100" y1="178" x2="100" y2="192"/>
+          <line x1="8" y1="100" x2="22" y2="100"/>
+          <line x1="178" y1="100" x2="192" y2="100"/>
+        </g>
+        <g fill="currentColor">
+          <polygon points="46,32 70,32 100,86 130,32 154,32 112,100 154,168 130,168 100,114 70,168 46,168 88,100"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- APP -->
+  <div id="app" class="app" hidden>
+    <div class="chamber" aria-hidden="true">
+      <div class="chamber-vignette"></div>
+      <div class="chamber-grid"></div>
+      <div class="scan-sweep"></div>
+      <svg class="rings" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#00e5ff" stroke-linecap="round">
+          <circle class="ring ring-a" cx="500" cy="500" r="140" stroke-width="1.2" opacity="0.85"/>
+          <circle class="ring ring-b" cx="500" cy="500" r="220" stroke-width="0.8" opacity="0.55" stroke-dasharray="4 10"/>
+          <circle class="ring ring-c" cx="500" cy="500" r="310" stroke-width="1.4" opacity="0.7"/>
+          <circle class="ring ring-d" cx="500" cy="500" r="400" stroke-width="0.6" opacity="0.4" stroke-dasharray="2 14"/>
+          <circle class="ring ring-e" cx="500" cy="500" r="500" stroke-width="1" opacity="0.35"/>
+        </g>
+      </svg>
+      <div class="emblem-wrap">
+        <svg class="chamber-emblem" viewBox="0 0 200 200">
+          <use href="#emblem-x"></use>
+        </svg>
+      </div>
+      <div id="particles" class="particles"></div>
+    </div>
+
+    <header class="topbar">
+      <button type="button" id="back-btn" class="back-btn" hidden>Back to Cerebro</button>
+      <button type="button" id="emblem-tap" class="emblem-tap" title="Cerebro emblem" aria-label="Cerebro emblem">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#emblem-x"></use></svg>
+      </button>
+      <p class="status-line" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Cerebro online</span>
+        <span class="status-sep" aria-hidden="true">//</span>
+        <span id="status-scan">Standby</span>
+      </p>
+      <div id="login-badge" class="login-badge" hidden>
+        <span id="login-badge-name" class="login-badge-name"></span>
+        <button type="button" id="logout-btn" class="clear-btn">Log out</button>
+      </div>
+      <div class="audio-toggles">
+        <button type="button" id="sound-btn" class="hum-btn" aria-pressed="true" title="Toggle sound effects and voice">Sound: On</button>
+        <button type="button" id="hum-btn" class="hum-btn" aria-pressed="false" title="Toggle ambient hum">
+          Hum: Off
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HUB -->
+      <section id="view-hub" class="view view-hub" data-view="hub">
+        <div class="readout">
+          <p class="readout-kicker">Xavier Institute // mutant detection array</p>
+          <h2 class="readout-title">Cerebro Online</h2>
+          <p class="readout-stats">
+            <span><strong id="sig-count">21</strong> signatures on file</span>
+            <span class="readout-split" aria-hidden="true">·</span>
+            <span>Scan sweep active</span>
+          </p>
+        </div>
+        <nav class="hub-menu" aria-label="Archive sections">
+          <button type="button" class="hub-btn" data-view="heroes">
+            <span class="hub-code">01</span>
+            <span class="hub-label">X-Men</span>
+            <span class="hub-sub">Hero roster files</span>
+          </button>
+          <button type="button" class="hub-btn hub-btn-alert" data-view="villains">
+            <span class="hub-code">02</span>
+            <span class="hub-label">Villains</span>
+            <span class="hub-sub">Threat assessment files</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="danger">
+            <span class="hub-code">03</span>
+            <span class="hub-label">Danger Room</span>
+            <span class="hub-sub">Training simulation</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="team">
+            <span class="hub-code">04</span>
+            <span class="hub-label">Team Builder</span>
+            <span class="hub-sub">Assemble a strike team</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="match">
+            <span class="hub-code">05</span>
+            <span class="hub-label">Head to Head</span>
+            <span class="hub-sub">Matchup analysis</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="scan">
+            <span class="hub-code">06</span>
+            <span class="hub-label">World Scan</span>
+            <span class="hub-sub">Locate a signature</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="web">
+            <span class="hub-code">07</span>
+            <span class="hub-label">Link Web</span>
+            <span class="hub-sub">Allies, rivals, ties</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="quiz">
+            <span class="hub-code">08</span>
+            <span class="hub-label">Mutant Quiz</span>
+            <span class="hub-sub">Which X-Man are you?</span>
+          </button>
+          <button type="button" class="hub-btn hub-btn-secret" id="hub-classified" data-view="archive">
+            <span class="hub-code">Ω</span>
+            <span class="hub-label">Classified Archive</span>
+            <span class="hub-sub">Cleared files and locked hints</span>
+          </button>
+          <button type="button" class="hub-btn" id="hub-login-btn">
+            <span class="hub-code">ID</span>
+            <span class="hub-label">Identify yourself</span>
+            <span class="hub-sub">Cerebro terminal login</span>
+          </button>
+          <button type="button" class="hub-btn" id="hub-code-btn">
+            <span class="hub-code">//</span>
+            <span class="hub-label">Access Code</span>
+            <span class="hub-sub">Enter a clearance sequence</span>
+          </button>
+          <button type="button" class="hub-btn hub-btn-install" id="hub-install-btn" hidden>
+            <span class="hub-code">+</span>
+            <span class="hub-label">Install app</span>
+            <span class="hub-sub">Add Cerebro to your home screen</span>
+          </button>
+        </nav>
+        <form id="hub-search-form" class="hub-search" role="search">
+          <label for="hub-search" class="visually-hidden">Search all files</label>
+          <input id="hub-search" type="search" placeholder="Search by name or power…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <button type="submit" class="hub-search-btn">Scan</button>
+        </form>
+      </section>
+
+      <!-- ROSTER -->
+      <section id="view-roster" class="view view-roster" data-view="roster" hidden>
+        <div class="roster-head">
+          <h2 id="roster-title" class="roster-title">Roster</h2>
+          <p id="roster-count" class="roster-count"></p>
+        </div>
+        <div class="filters">
+          <div class="filter-field">
+            <label for="roster-search">Search</label>
+            <input id="roster-search" type="search" placeholder="Codename, real name, power…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          </div>
+          <div class="filter-field">
+            <label for="filter-aff">Affiliation</label>
+            <select id="filter-aff"></select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-power">Power type</label>
+            <select id="filter-power"></select>
+          </div>
+          <button type="button" id="clear-filters" class="clear-btn">Clear</button>
+        </div>
+        <div id="card-grid" class="card-grid"></div>
+        <p id="empty-state" class="empty-state" hidden>No signatures match the current scan parameters.</p>
+      </section>
+
+      <!-- DANGER ROOM -->
+      <section id="view-danger" class="view view-feature" data-view="danger" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Danger Room</h2>
+          <p class="roster-count" id="danger-high">High score: 0</p>
+        </div>
+        <div id="danger-select" class="feature-panel">
+          <p class="feature-lead">Select a trainee. Destroy the drones, protect yourself. Keyboard: WASD or arrows to move and face, Space to fire. The pointer turns and shoots the way you are moving, and keeps that facing when you stop. On desktop you can also aim at the cursor and click to fire. On a phone, use the left stick to move and the right stick to aim and fire.</p>
+          <div id="danger-picker" class="pick-grid"></div>
+        </div>
+        <div id="danger-play" hidden>
+          <div class="danger-hud">
+            <span id="danger-pilot">Pilot</span>
+            <span>Score <strong id="danger-score">0</strong></span>
+            <span>Wave <strong id="danger-wave">1</strong></span>
+            <span>Lives <strong id="danger-lives">3</strong></span>
+            <span>Best <strong id="danger-best">0</strong></span>
+            <button type="button" id="danger-pause" class="clear-btn">Pause</button>
+            <button type="button" id="danger-quit" class="clear-btn">Quit</button>
+          </div>
+          <div class="danger-stage">
+            <canvas id="danger-canvas" width="960" height="540" aria-label="Danger Room simulation"></canvas>
+            <div id="danger-touch" class="danger-touch twin-stick" hidden>
+              <div class="stick stick-move" id="stick-move" data-stick="move">
+                <div class="stick-base"><div class="stick-knob" id="stick-move-knob"></div></div>
+                <span class="stick-label">Move</span>
+              </div>
+              <div class="stick stick-aim" id="stick-aim" data-stick="aim">
+                <div class="stick-base"><div class="stick-knob" id="stick-aim-knob"></div></div>
+                <span class="stick-label">Aim</span>
+              </div>
+            </div>
+            <div id="danger-overlay" class="danger-overlay" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM BUILDER -->
+      <section id="view-team" class="view view-feature" data-view="team" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Team Builder</h2>
+          <p class="roster-count" id="team-count">0 / 5 selected</p>
+        </div>
+        <p class="feature-lead">Drag or tap up to five mutants into the strike slots. Cerebro will rate the squad.</p>
+        <div id="team-slots" class="team-slots"></div>
+        <div class="feature-panel team-rates" id="team-rates">
+          <div class="rate-row" data-stat="offence"><span>Offence</span><div class="rating-track"><div class="rating-fill" id="rate-offence"></div></div><span id="rate-offence-n">—</span></div>
+          <div class="rate-row" data-stat="defence"><span>Defence</span><div class="rating-track"><div class="rating-fill" id="rate-defence"></div></div><span id="rate-defence-n">—</span></div>
+          <div class="rate-row" data-stat="support"><span>Support</span><div class="rating-track"><div class="rating-fill" id="rate-support"></div></div><span id="rate-support-n">—</span></div>
+          <div class="rate-row" data-stat="synergy"><span>Synergy</span><div class="rating-track"><div class="rating-fill" id="rate-synergy"></div></div><span id="rate-synergy-n">—</span></div>
+          <p id="team-verdict" class="bio">Assemble a team to begin the analysis.</p>
+        </div>
+        <div id="team-pool" class="pick-grid"></div>
+      </section>
+
+      <!-- HEAD TO HEAD -->
+      <section id="view-match" class="view view-feature" data-view="match" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Head to Head</h2>
+        </div>
+        <p class="feature-lead">Pick any two mutants — hero versus hero, villain versus villain, or a mixed pairing. The same person cannot stand on both sides.</p>
+        <div class="match-picks">
+          <div>
+            <h3 class="mini-head">Fighter one</h3>
+            <div id="match-heroes"></div>
+          </div>
+          <div>
+            <h3 class="mini-head">Fighter two</h3>
+            <div id="match-villains"></div>
+          </div>
+        </div>
+        <div id="match-stage" class="feature-panel match-stage">
+          <p class="feature-lead" id="match-placeholder">Select both combatants to begin.</p>
+          <div id="match-result" hidden>
+            <div class="match-vs">
+              <div class="match-side" id="match-left"></div>
+              <p class="match-vs-label">VS</p>
+              <div class="match-side" id="match-right"></div>
+            </div>
+            <div id="match-bars" class="match-bars"></div>
+            <p class="match-prob" id="match-prob"></p>
+            <p class="bio" id="match-rationale"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORLD SCAN -->
+      <section id="view-scan" class="view view-feature" data-view="scan" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">World Scan</h2>
+        </div>
+        <form id="scan-form" class="hub-search" role="search">
+          <label for="scan-input" class="visually-hidden">Locate a mutant signature</label>
+          <input id="scan-input" type="search" placeholder="Type a codename or real name…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <button type="submit" class="hub-search-btn">Sweep</button>
+        </form>
+        <p id="scan-status" class="scan-status">Awaiting a name.</p>
+        <div class="scan-map-wrap feature-panel">
+          <div id="scan-tooltip" class="scan-tooltip" hidden></div>
+          <svg id="scan-map" class="scan-map" viewBox="0 0 1000 500" role="img" aria-label="Stylised world scan map with location labels">
+            <defs>
+              <radialGradient id="scanOcean" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#0a2433"/>
+                <stop offset="100%" stop-color="#031018"/>
+              </radialGradient>
+            </defs>
+            <rect width="1000" height="500" fill="url(#scanOcean)"/>
+            <!-- Original geometric continents — not a copyrighted cartographic work -->
+            <g class="continents" fill="#16384a" stroke="#1e5a70" stroke-width="2">
+              <path d="M110,110 L170,70 L250,80 L300,130 L280,200 L240,230 L180,210 L130,170 Z"/>
+              <path d="M200,250 L260,240 L300,290 L280,390 L240,420 L210,370 L190,300 Z"/>
+              <path d="M450,80 L540,70 L580,110 L560,170 L500,180 L460,140 Z"/>
+              <path d="M470,200 L560,190 L600,250 L580,360 L530,400 L490,340 L480,260 Z"/>
+              <path d="M600,80 L720,60 L860,90 L900,150 L840,230 L760,250 L640,200 L610,140 Z"/>
+              <path d="M800,300 L880,290 L930,330 L900,390 L830,400 L790,350 Z"/>
+              <path d="M40,400 L90,390 L120,430 L80,460 L40,450 Z"/>
+            </g>
+            <g id="scan-gridlines" stroke="rgba(0,229,255,0.12)" stroke-width="1" fill="none"></g>
+            <g id="scan-geo"></g>
+            <g id="scan-places"></g>
+            <circle id="scan-sweep-arm" cx="500" cy="250" r="240" fill="none"/>
+            <g id="scan-pings"></g>
+            <line id="scan-arm" x1="500" y1="250" x2="500" y2="20" stroke="rgba(0,229,255,0.45)" stroke-width="2"/>
+            <circle cx="500" cy="250" r="4" fill="#00e5ff"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- RELATIONSHIP WEB -->
+      <section id="view-web" class="view view-feature" data-view="web" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Link Web</h2>
+        </div>
+        <p class="feature-lead">Heroes sit on the left, adversaries on the right. Use the legend to show or hide a kind of tie. Click a name to focus it.</p>
+        <div class="web-toolbar">
+          <ul class="web-legend" id="web-legend">
+            <li><button type="button" class="leg-toggle is-on" data-type="ally" aria-pressed="true"><span class="leg leg-ally" aria-hidden="true"></span> Ally</button></li>
+            <li><button type="button" class="leg-toggle is-on" data-type="teammate" aria-pressed="true"><span class="leg leg-team" aria-hidden="true"></span> Teammate</button></li>
+            <li><button type="button" class="leg-toggle is-on" data-type="family" aria-pressed="true"><span class="leg leg-family" aria-hidden="true"></span> Family</button></li>
+            <li><button type="button" class="leg-toggle is-on" data-type="rival" aria-pressed="true"><span class="leg leg-rival" aria-hidden="true"></span> Rival</button></li>
+            <li><button type="button" class="leg-toggle is-on" data-type="complicated" aria-pressed="true"><span class="leg leg-comp" aria-hidden="true"></span> Complicated</button></li>
+          </ul>
+          <div class="web-tools">
+            <button type="button" class="clear-btn" id="web-reset">Reset view</button>
+            <button type="button" class="clear-btn" id="web-clear-focus" hidden>Clear focus</button>
+          </div>
+        </div>
+        <p class="web-hint">Drag to pan · scroll or pinch to zoom · tap a name to focus it</p>
+        <div class="web-layout" id="web-layout">
+          <div class="feature-panel web-wrap">
+            <canvas id="web-canvas" width="1100" height="720" aria-label="Relationship graph of heroes and adversaries"></canvas>
+          </div>
+          <aside id="web-panel" class="feature-panel web-side" hidden>
+            <p class="id-kicker">Focused link</p>
+            <h3 id="web-focus-name"></h3>
+            <p id="web-focus-meta" class="web-focus-meta"></p>
+            <ul id="web-focus-links" class="web-conn-list"></ul>
+            <div class="web-side-actions">
+              <button type="button" class="hub-search-btn" id="web-open-file">Open fact file</button>
+              <button type="button" class="clear-btn" id="web-clear-focus-2">Clear focus</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="view-quiz" class="view view-feature" data-view="quiz" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Mutant Quiz</h2>
+          <p class="roster-count" id="quiz-progress">Question 1 / 8</p>
+        </div>
+        <div id="quiz-card" class="feature-panel quiz-card">
+          <h3 id="quiz-question" class="quiz-q"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+        </div>
+        <div id="quiz-result" class="feature-panel quiz-result" hidden>
+          <p class="id-kicker">Cerebro concludes</p>
+          <div class="quiz-reveal">
+            <div class="hex-badge" id="quiz-badge"><span id="quiz-initials"></span></div>
+            <div>
+              <h3 id="quiz-name"></h3>
+              <p id="quiz-real" class="id-real"></p>
+            </div>
+          </div>
+          <p id="quiz-blurb" class="bio"></p>
+          <button type="button" id="quiz-file" class="hub-search-btn">Open fact file</button>
+          <button type="button" id="quiz-retake" class="clear-btn">Retake</button>
+        </div>
+      </section>
+
+      <!-- CLASSIFIED ARCHIVE -->
+      <section id="view-archive" class="view view-feature" data-view="archive" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Classified Archive</h2>
+          <p class="roster-count" id="archive-count">0 / 7 files cleared</p>
+        </div>
+        <p class="feature-lead">Cleared files open here. Locked slots keep only a vague hint. Type a code anywhere, or enter one below — except when you are already typing in a search box.</p>
+        <p><button type="button" class="hub-search-btn" id="archive-code-btn">Enter access code</button></p>
+        <div id="archive-grid" class="archive-grid"></div>
+        <h3 class="mini-head">Personal greetings</h3>
+        <div id="archive-eggs"></div>
+      </section>
+
+      <!-- CLASSIFIED FILE -->
+      <section id="view-classified" class="view view-feature" data-view="classified" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title" id="classified-title">Classified</h2>
+          <p class="roster-count" id="classified-count">File</p>
+        </div>
+        <div id="classified-panel" class="feature-panel classified-panel">
+          <div id="classified-fx" aria-hidden="true"></div>
+          <pre id="classified-text" class="classified-text"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Unofficial fan site. Not affiliated with Marvel or The Walt Disney Company. X-Men and all related characters are trademarks of Marvel.</p>
+    </footer>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login-modal" class="gate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="login-heading">
+    <div class="gate-card">
+      <h2 id="login-heading">Identify yourself</h2>
+      <p class="gate-lead">Enter a civilian username and a personal password. Cerebro will greet the mutant it recognises.</p>
+      <form id="login-form">
+        <label class="terminal-field"><span>Username</span>
+          <input id="login-user" name="username" type="text" autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="S.Summers" enterkeyhint="next">
+        </label>
+        <label class="terminal-field"><span>Password</span>
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+        </label>
+        <p id="login-error" class="gate-error" role="alert"></p>
+        <div class="gate-actions">
+          <button type="submit" class="hub-search-btn">Authorise</button>
+          <button type="button" class="clear-btn" id="login-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACCESS CODE -->
+  <div id="code-modal" class="gate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="code-heading">
+    <div class="gate-card">
+      <h2 id="code-heading">Enter access code</h2>
+      <p class="gate-lead">Type a clearance sequence to open a classified file.</p>
+      <form id="code-form">
+        <label class="terminal-field"><span>Access code</span>
+          <input id="code-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+        </label>
+        <p id="code-error" class="gate-error" role="alert"></p>
+        <div class="gate-actions">
+          <button type="submit" class="hub-search-btn">Submit</button>
+          <button type="button" class="clear-btn" id="code-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="egg-layer" class="egg-layer" hidden></div>
+
+  <!-- THREAT ALERT -->
+  <div id="threat-alert" class="threat-alert" hidden aria-live="assertive">
+    <div class="threat-flash"></div>
+    <p class="threat-banner" id="threat-banner">Threat level</p>
+  </div>
+
+  <!-- FACT FILE MODAL -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="file-codename">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div id="fx-stage" class="fx-stage" aria-hidden="true"></div>
+    <div class="dossier" id="dossier">
+      <header class="dossier-banner">
+        <span class="dossier-stamp" id="file-stamp">Classified</span>
+        <span class="dossier-file" id="file-number">CBR-000</span>
+        <span class="dossier-clearance" id="file-clearance">Clearance: Cerebro</span>
+        <button type="button" class="dossier-close" id="modal-close" aria-label="Close fact file">Close</button>
+      </header>
+      <div class="dossier-body">
+        <div class="dossier-id">
+          <div class="hex-badge" id="file-badge">
+            <span id="file-initials">XX</span>
+          </div>
+          <p class="id-kicker" id="file-category">Subject</p>
+          <h3 id="file-codename">Codename</h3>
+          <p class="id-real" id="file-real">Real name</p>
+        </div>
+        <dl class="dossier-meta">
+          <div>
+            <dt>First appearance</dt>
+            <dd id="file-year">—</dd>
+          </div>
+          <div>
+            <dt>Affiliation</dt>
+            <dd id="file-aff">—</dd>
+          </div>
+          <div>
+            <dt>Power types</dt>
+            <dd id="file-types">—</dd>
+          </div>
+        </dl>
+        <div class="dossier-block">
+          <h4>Known powers</h4>
+          <ul id="file-powers" class="power-list"></ul>
+        </div>
+        <div class="dossier-block">
+          <h4 id="rating-label">Power Index</h4>
+          <div class="rating" id="file-rating"></div>
+        </div>
+        <div class="dossier-block">
+          <h4>Summary</h4>
+          <p id="file-bio" class="bio"></p>
+        </div>
+        <div class="dossier-block">
+          <h4>Notable facts</h4>
+          <ul id="file-facts" class="fact-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sound-hint" class="sound-hint" hidden>Tap to enable sound</div>
+  <div id="install-banner" class="install-banner" hidden>
+    <p>Install Cerebro as an app on this device.</p>
+    <button type="button" class="hub-search-btn" id="install-accept">Install app</button>
+    <button type="button" class="clear-btn" id="install-dismiss">Not now</button>
+  </div>
+  <div id="ios-install-tip" class="ios-install-tip" hidden>
+    <p>Tap Share, then Add to Home Screen.</p>
+    <button type="button" class="clear-btn" id="ios-tip-dismiss">Got it</button>
+  </div>
+  <div id="konami-ba" class="konami-ba" hidden>
+    <button type="button" id="konami-b" aria-label="B">B</button>
+    <button type="button" id="konami-a" aria-label="A">A</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/secrets.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
