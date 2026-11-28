@@ -10,6 +10,87 @@
     { id: "signalbreak", year: "Now", title: "The Signal Breaks", sub: "The set walls thin. The hex shows through.", cue: "hex-era-now", sky: "#1a0508", ground: "#3a0a12", accent: "#e3262f", grain: true },
   ];
   const ERA_LEN = 22;
+  const ATLAS_SRC = "images/hex/wanda-atlas.png";
+  const FRAME_W = 138;
+  const FRAME_H = 164;
+  const ATLAS_MAP = {
+    "60s":       [{ x: 0, y: 0 }, { x: 138, y: 0 }],
+    "70s":       [{ x: 276, y: 0 }, { x: 414, y: 0 }],
+    "70s_s2":    [{ x: 552, y: 0 }],
+    "70s_s3":    [{ x: 690, y: 0 }],
+    "80s":       [{ x: 0, y: 164 }, { x: 138, y: 164 }],
+    "2000s":     [{ x: 276, y: 164 }, { x: 414, y: 164 }],
+    "finale":    [{ x: 552, y: 164 }, { x: 690, y: 164 }]
+  };
+  /* Hand positions as fractions of the frame, used as bolt origins. */
+  const HANDS = {
+    "60s":    { left: [0.16, 0.63], right: [0.83, 0.65] },
+    "70s":    { left: [0.28, 0.68], right: [0.72, 0.68] },
+    "70s_s2": { left: [0.28, 0.66], right: [0.78, 0.66] },
+    "70s_s3": { left: [0.22, 0.64], right: [0.80, 0.64] },
+    "80s":    { left: [0.24, 0.63], right: [0.73, 0.62] },
+    "2000s":  { left: [0.19, 0.63], right: [0.78, 0.64] },
+    "finale": { left: [0.25, 0.64], right: [0.74, 0.62] }
+  };
+
+  let atlasImg = null;
+  let atlasReady = false;
+  function loadAtlas() {
+    if (atlasImg) return;
+    atlasImg = new Image();
+    atlasImg.onload = function () { atlasReady = true; };
+    atlasImg.onerror = function () { atlasReady = false; };
+    atlasImg.src = ATLAS_SRC;
+  }
+
+  function spriteKey(g) {
+    const id = ERAS[g.era].id;
+    if (id === "parlour" || id === "colourtest") return "60s";
+    if (id === "familynight") {
+      const t = g.eraT / ERA_LEN;
+      if (t < 1 / 3) return "70s";
+      if (t < 2 / 3) return "70s_s2";
+      return "70s_s3";
+    }
+    if (id === "primetime") return "80s";
+    if (id === "lateslot") return "2000s";
+    return "finale";
+  }
+
+  function spriteLayout(g) {
+    const key = spriteKey(g);
+    const frames = ATLAS_MAP[key];
+    const n = frames.length;
+    const bob = n === 1 && !reduced();
+    const fi = n > 1 ? Math.floor((g.animT || 0) / 0.22) % n : 0;
+    const drawH = Math.round(Math.max(80, Math.min(160, g.h * 0.30)));
+    const drawW = Math.round(drawH * (FRAME_W / FRAME_H));
+    const bobY = bob ? Math.sin((g.animT || 0) * 10) * (drawH * 0.022) : 0;
+    const dx = g.x - drawW / 2;
+    const dy = g.y - drawH * 0.70 + bobY;
+    const hitR = Math.max(16, Math.round(drawH * 0.16));
+    return { key: key, frame: frames[fi], fi: fi, n: n, drawW: drawW, drawH: drawH, dx: dx, dy: dy, bobY: bobY, hitR: hitR };
+  }
+
+  function spawnShimmer(g) {
+    cue("hex-fix");
+    if (reduced()) {
+      g.shimmerFlash = 0.28;
+      return;
+    }
+    const n = 20;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+      const s = 50 + Math.random() * 90;
+      g.shimmer.push({
+        x: g.x, y: g.y - 8,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s - 30,
+        life: 0.4 + Math.random() * 0.3, max: 0.7,
+        r: 3 + Math.random() * 5, hex: i % 2 === 0
+      });
+    }
+    g.shimmerFlash = 0.22;
+  }
 
   function $(id) { return document.getElementById(id); }
   function cue(name) { if (global.CerebroAudio) global.CerebroAudio.playCue(name); }
@@ -33,6 +114,7 @@
   let stickPtr = null;
 
   function open() {
+    loadAtlas();
     paintHigh();
     $("hex-intro").hidden = false;
     $("hex-play").hidden = true;
@@ -66,8 +148,9 @@
       cool: 0, inv: 0, lives: 3, score: 0,
       era: 0, eraT: 0, scroll: 0,
       shots: [], glitches: [], hazards: [], spawnG: 0, spawnH: 0,
-      fixed: 0,
+      fixed: 0, animT: 0, shimmer: [], shimmerFlash: 0, lastSprite: null,
     };
+    loadAtlas();
     sizeCanvas();
     game.x = game.w * 0.18;
     game.y = game.h * 0.55;
@@ -209,6 +292,11 @@
     game.y = Math.max(28, Math.min(game.h - 28, game.y));
     game.cool = Math.max(0, game.cool - dt);
     game.inv = Math.max(0, game.inv - dt);
+    game.animT += dt;
+    game.shimmerFlash = Math.max(0, (game.shimmerFlash || 0) - dt);
+    const sk = spriteKey(game);
+    if (game.lastSprite && game.lastSprite !== sk) spawnShimmer(game);
+    game.lastSprite = sk;
     if (game.fireHeld) fire();
 
     const speed = 140 + game.era * 28;
@@ -267,11 +355,19 @@
     game.shots = game.shots.filter((s) => s.life > 0 && s.x < game.w + 40);
     game.glitches = game.glitches.filter((g) => g.x > -40);
     game.hazards = game.hazards.filter((h) => h.x > -40);
+    game.shimmer = (game.shimmer || []).filter((p) => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 40 * dt;
+      p.life -= dt;
+      return p.life > 0;
+    });
 
     if (game.inv <= 0) {
+      const hitR = spriteLayout(game).hitR;
       for (let i = 0; i < game.hazards.length; i++) {
         const h = game.hazards[i];
-        if (Math.hypot(h.x - game.x, h.y - game.y) < h.r + 14) { hurt(); break; }
+        if (Math.hypot(h.x - game.x, h.y - game.y) < h.r + hitR) { hurt(); break; }
       }
     }
 
@@ -282,7 +378,14 @@
   function fire() {
     if (!game || game.paused || game.carding || game.cool > 0) return;
     game.cool = 0.28;
-    game.shots.push({ x: game.x + 16, y: game.y, dx: 520, dy: 0, life: 0.9 });
+    const lay = spriteLayout(game);
+    const hands = HANDS[lay.key] || { right: [0.78, 0.62], left: [0.22, 0.62] };
+    let which = "right";
+    if (lay.key === "2000s") which = (game.fixed + game.shots.length) % 2 === 0 ? "right" : "left";
+    const h = hands[which];
+    const sx = lay.dx + h[0] * lay.drawW;
+    const sy = lay.dy + h[1] * lay.drawH;
+    game.shots.push({ x: sx, y: sy, dx: 520, dy: 0, life: 0.9 });
     cue("hex-bolt");
   }
 
@@ -406,37 +509,58 @@
       ctx.stroke();
     });
 
-    // player — abstract witch silhouette, not a likeness
+    // shimmer / hex sparkle (70s stage swaps)
+    (game.shimmer || []).forEach((p) => {
+      const a = Math.max(0, p.life / (p.max || 0.6));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.translate(p.x, p.y);
+      ctx.fillStyle = "#e3262f";
+      ctx.strokeStyle = "#ffd0a8";
+      if (p.hex) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = Math.PI / 6 + (i / 6) * Math.PI * 2;
+          const px = Math.cos(ang) * p.r, py = Math.sin(ang) * p.r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = a * 0.9;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // player sprite
+    const lay = spriteLayout(game);
     ctx.save();
-    ctx.translate(game.x, game.y);
     if (game.inv > 0 && Math.floor(game.inv * 12) % 2 === 0) ctx.globalAlpha = 0.35;
-    ctx.fillStyle = "#e3262f";
-    ctx.shadowColor = "rgba(227,38,47,0.8)";
-    ctx.shadowBlur = 12;
-    // cape
-    ctx.beginPath();
-    ctx.moveTo(-4, 2);
-    ctx.quadraticCurveTo(-22, 18, -10, 32);
-    ctx.lineTo(8, 12);
-    ctx.closePath();
-    ctx.fill();
-    // body
-    ctx.beginPath();
-    ctx.ellipse(0, 8, 8, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // head
-    ctx.fillStyle = "#f3d6c4";
-    ctx.beginPath();
-    ctx.arc(0, -10, 8, 0, Math.PI * 2);
-    ctx.fill();
-    // crown chevron
-    ctx.fillStyle = "#9b1020";
-    ctx.beginPath();
-    ctx.moveTo(-8, -16);
-    ctx.lineTo(0, -24);
-    ctx.lineTo(8, -16);
-    ctx.closePath();
-    ctx.fill();
+    if (game.shimmerFlash > 0) {
+      ctx.shadowColor = "rgba(227,38,47,0.95)";
+      ctx.shadowBlur = 22;
+    }
+    if (atlasReady && atlasImg) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(atlasImg, lay.frame.x, lay.frame.y, FRAME_W, FRAME_H, lay.dx, lay.dy, lay.drawW, lay.drawH);
+      ctx.imageSmoothingEnabled = true;
+    } else {
+      // fallback silhouette while the atlas loads
+      ctx.translate(game.x, game.y);
+      ctx.fillStyle = "#e3262f";
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 8, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f3d6c4";
+      ctx.beginPath();
+      ctx.arc(0, -10, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -530,5 +654,13 @@
     start: start,
     _game: () => game,
     _togglePause: togglePause,
+    _setEra: function (i, t) {
+      if (!game) return;
+      game.era = i;
+      game.eraT = typeof t === "number" ? t : 0;
+      game.lastSprite = spriteKey(game);
+      applyEraClass();
+      updateHud();
+    }
   };
 })(window);
