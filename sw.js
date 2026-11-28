@@ -1,10 +1,11 @@
 /* Cerebro service worker — cache-first, versioned, relative paths for GitHub Pages subpaths. */
-const CACHE_NAME = "cerebro-v1";
+const CACHE_NAME = "cerebro-v2";
 const PRECACHE = [
   "./",
   "./index.html",
   "./css/features.css",
   "./css/fonts.css",
+  "./css/hexbroadcast.css",
   "./css/mobile.css",
   "./css/secrets.css",
   "./css/style.css",
@@ -24,11 +25,15 @@ const PRECACHE = [
   "./icons/icon-192.png",
   "./icons/icon-512-maskable.png",
   "./icons/icon-512.png",
+  "./images/gambit.jpg",
+  "./images/rogue-gambit.jpg",
+  "./images/scarlet-witch.jpg",
   "./js/app.js",
   "./js/audio.js",
   "./js/data.js",
   "./js/effects.js",
   "./js/features.js",
+  "./js/hexbroadcast.js",
   "./js/pwa.js",
   "./js/secrets.js",
   "./manifest.json",

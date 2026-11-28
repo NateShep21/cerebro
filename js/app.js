@@ -134,6 +134,7 @@
     quiz: "Mutant Quiz",
     classified: "Classified",
     archive: "Classified Archive",
+    hex: "Hex Broadcast",
   };
 
   function hideAllViews() {
@@ -211,6 +212,14 @@
     return escapeHtml(s);
   }
 
+  function badgeHtml(d) {
+    if (d && d.portrait) {
+      const pos = escapeAttr(d.portraitPos || "center 20%");
+      return '<div class="hex-badge has-portrait" aria-hidden="true" style="--portrait-pos:' + pos + '"><img src="' + escapeAttr(d.portrait) + '" alt=""></div>';
+    }
+    return '<div class="hex-badge" aria-hidden="true"><span>' + escapeHtml((d && d.initials) || "") + "</span></div>";
+  }
+
   function activeList() {
     const q = (rosterSearch.value || "").trim().toLowerCase();
     const aff = filterAff.value;
@@ -249,7 +258,7 @@
       btn.setAttribute("data-id", d.id);
       btn.innerHTML = `
         <div class="card-top">
-          <div class="hex-badge" aria-hidden="true"><span>${escapeHtml(d.initials)}</span></div>
+          ${badgeHtml(d)}
           <div class="card-names">
             <p class="card-code">${escapeHtml(d.codename)}</p>
             <p class="card-real">${escapeHtml(d.realName)}</p>
@@ -295,8 +304,16 @@
     $("file-stamp").textContent = d.category === "villain" ? "Threat file" : "Classified";
     $("file-number").textContent = d.fileNumber;
     $("file-clearance").textContent = "Clearance: Cerebro";
-    $("file-initials").textContent = d.initials;
-    $("file-badge").style.setProperty("--card-accent", d.accent || "#00e5ff");
+    const badge = $("file-badge");
+    badge.style.setProperty("--card-accent", d.accent || "#00e5ff");
+    if (d.portrait) {
+      badge.classList.add("has-portrait");
+      badge.style.setProperty("--portrait-pos", d.portraitPos || "center 20%");
+      badge.innerHTML = '<img src="' + escapeAttr(d.portrait) + '" alt="">';
+    } else {
+      badge.classList.remove("has-portrait");
+      badge.innerHTML = '<span id="file-initials">' + escapeHtml(d.initials) + "</span>";
+    }
     $("file-category").textContent = d.category === "villain" ? "Adversary record" : "Team record";
     $("file-codename").textContent = d.codename;
     $("file-real").textContent = d.realName;
@@ -341,6 +358,22 @@
     }
     if (window.CerebroFX) window.CerebroFX.play(fxStage, d.effect);
     if (window.CerebroFeatures) window.CerebroFeatures.threatAlert(d);
+
+    const extra = $("file-extra");
+    if (extra) {
+      if (d.id === "scarlet-witch") {
+        extra.hidden = false;
+        extra.innerHTML = '<h4>Signal desk</h4><p class="bio">An unofficial broadcast sits on a side channel of this file.</p><button type="button" class="hub-search-btn" id="file-hex-btn">Open Hex Broadcast</button>';
+        const b = $("file-hex-btn");
+        if (b) {
+          hookHover(b);
+          b.addEventListener("click", () => { closeFile(); showView("hex"); });
+        }
+      } else {
+        extra.hidden = true;
+        extra.innerHTML = "";
+      }
+    }
   }
 
   function closeFile() {
@@ -464,6 +497,7 @@
     prefersReduced: prefersReduced,
     hookHover: hookHover,
     escapeHtml: escapeHtml,
+    badgeHtml: badgeHtml,
   };
 
   /* ----- init ----- */

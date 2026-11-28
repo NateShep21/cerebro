@@ -194,6 +194,7 @@
     { id: "kitty-pryde", users: ["K.Pryde"], passwords: ["KITTY", "SHADOWCAT", "KATE"] },
     { id: "iceman", users: ["B.Drake"], passwords: ["BOBBY", "ICEMAN", "FROST"] },
     { id: "jubilee", users: ["J.Lee"], passwords: ["JUBES", "JUBILEE", "SPARKLE"] },
+    { id: "scarlet-witch", users: ["W.Maximoff"], passwords: ["HEX", "WANDA", "CHAOS"] },
   ];
 
   const EGG_META = {
@@ -209,6 +210,7 @@
     "kitty-pryde": { title: "Phased pass", blurb: "The interface flickers see-through, as if someone had walked the long way through the wall." },
     iceman: { title: "Flash freeze", blurb: "Frost races over the glass and then, because he can, it melts on cue." },
     jubilee: { title: "Mall-night sparks", blurb: "Firework bursts pop in the corners, bright, brief and a little showy." },
+    "scarlet-witch": { title: "Hex bloom", blurb: "Scarlet hexes unfurl across the glass, and the picture itself seems to hesitate." },
   };
 
   let letterBuf = "";
@@ -362,6 +364,7 @@
     if (!panel || !pre) return;
     panel.className = "feature-panel classified-panel theme-" + file.theme;
     if (fx) fx.innerHTML = "";
+    clearClassifiedPhoto();
     pre.textContent = "";
     clearTimeout(typeTimer);
     document.body.classList.remove("is-sentinel-takeover");
@@ -383,6 +386,10 @@
     tick();
   }
 
+  function clearClassifiedPhoto() {
+    document.querySelectorAll(".classified-photo").forEach((el) => el.remove());
+  }
+
   function buildThemeFx(file, fx) {
     if (!fx) return;
     if (file.theme === "weaponx") {
@@ -394,6 +401,13 @@
         cards.push('<span class="shuffle-card is-' + side + '" style="--i:' + i + '"></span>');
       }
       fx.innerHTML = '<div class="shuffle-hand" aria-hidden="true">' + cards.join("") + "</div>";
+      const panel = $("classified-panel");
+      if (panel) {
+        const fig = document.createElement("figure");
+        fig.className = "classified-photo";
+        fig.innerHTML = '<img src="images/rogue-gambit.jpg" alt="Fan-submitted art of Rogue and Gambit, cropped from a phone lock screen.">';
+        panel.insertAdjacentElement("afterend", fig);
+      }
     } else if (file.theme === "oldfriends") {
       let cells = "";
       for (let i = 0; i < 64; i++) cells += "<span></span>";
@@ -703,6 +717,7 @@
       "kitty-pryde": "She phases in through the long way, grinning as the wall forgets to object.",
       iceman: "Frost climbs the glass, then melts, because he felt like showing off.",
       jubilee: "Sparks in the corners. The mall-night energy has arrived.",
+      "scarlet-witch": "The picture warps, then steadies. A hex has entered the chamber.",
     };
     return lines[d.id] || ("Welcome to Cerebro, " + d.codename + ".");
   }
@@ -742,6 +757,10 @@
     } else if (id === "jubilee") {
       let html = '<div class="jubilee-bursts">';
       for (let i = 0; i < 7; i++) html += '<span class="burst" style="--i:' + i + '"></span>';
+      stage.innerHTML = html + "</div>";
+    } else if (id === "scarlet-witch") {
+      let html = '<div class="hex-veil"></div><div class="hex-bloom">';
+      for (let i = 0; i < 9; i++) html += '<span class="hex-tile" style="--i:' + i + '"></span>';
       stage.innerHTML = html + "</div>";
     }
   }

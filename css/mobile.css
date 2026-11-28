@@ -136,6 +136,14 @@ body.is-danger-play .danger-touch {
   user-select: none;
 }
 
+/* Keep play controls clear of the home-screen / install banners */
+body.is-danger-play .ios-install-tip,
+body.is-danger-play .install-banner,
+body.is-hex-play .ios-install-tip,
+body.is-hex-play .install-banner {
+  display: none !important;
+}
+
 #danger-canvas { touch-action: none; }
 
 .danger-touch {

@@ -215,7 +215,9 @@ window.XMEN_DATA = [
     rating: 7,
     ratingLabel: "Power Index",
     accent: "#c264ff",
-    effect: "cards"
+    effect: "cards",
+    portrait: "images/gambit.jpg",
+    portraitPos: "center center"
   },
   {
     id: "nightcrawler",
@@ -323,6 +325,35 @@ window.XMEN_DATA = [
     ratingLabel: "Power Index",
     accent: "#ff7ad9",
     effect: "fireworks"
+  },
+  {
+    id: "scarlet-witch",
+    category: "hero",
+    codename: "Scarlet Witch",
+    realName: "Wanda Maximoff",
+    initials: "WM",
+    fileNumber: "CBR-XM-013",
+    firstAppearance: 1964,
+    affiliation: "Avengers",
+    affiliations: ["Avengers", "Brotherhood"],
+    powerTypes: ["Magic", "Energy"],
+    powers: [
+      "Probability-altering hex bolts",
+      "Chaos magic that can rewrite local reality",
+      "At her peak, has reshaped whole stretches of the world"
+    ],
+    bio: "Wanda Maximoff, the Scarlet Witch, first appeared in 1964 with the Brotherhood of Mutants and later spent many years as an Avenger. She can throw hex bolts that twist chance, and in later stories she wields chaos magic strong enough to rewrite the space around her. In many mainstream tellings she and her twin brother Pietro are Magneto's children, though the comics have revised that origin more than once. She has also been written as the partner of the synthezoid known as the Vision. Her file is kept here as an ally of mutant-kind, not a simple threat.",
+    facts: [
+      "First appeared in 1964.",
+      "Began with the Brotherhood and later became a long-serving Avenger.",
+      "Hex bolts and chaos magic are the core of her recorded power."
+    ],
+    rating: 9,
+    ratingLabel: "Power Index",
+    accent: "#e3262f",
+    effect: "hex-chaos",
+    portrait: "images/scarlet-witch.jpg",
+    portraitPos: "30% 15%"
   },
   {
     id: "magneto",
@@ -571,6 +602,7 @@ window.XMEN_DATA = [
 
 window.AFFILIATIONS = [
   "X-Men",
+  "Avengers",
   "Brotherhood",
   "Hellfire Club",
   "Weapon X",
@@ -590,6 +622,7 @@ window.POWER_TYPES = [
   "Teleportation",
   "Phasing",
   "Magnetism",
+  "Magic",
   "Shapeshifting",
   "Technology"
 ];
@@ -608,6 +641,7 @@ window.XMEN_STATS = {
   "kitty-pryde": { offence: 5, defence: 8, support: 7 },
   "iceman": { offence: 8, defence: 8, support: 6 },
   "jubilee": { offence: 5, defence: 4, support: 6 },
+  "scarlet-witch": { offence: 9, defence: 6, support: 7 },
   "magneto": { offence: 9, defence: 9, support: 6 },
   "mystique": { offence: 6, defence: 6, support: 7 },
   "sabretooth": { offence: 8, defence: 7, support: 2 },
@@ -654,7 +688,8 @@ window.XMEN_LOCATIONS = {
   "mister-sinister": { name: "Thames underlab", region: "British Isles", x: 478, y: 118 },
   "sentinels": { name: "Southwest desert test range", region: "Western North America", x: 198, y: 184 },
   "emma-frost": { name: "Massachusetts coastal manor", region: "Eastern North America", x: 282, y: 146 },
-  "omega-red": { name: "Siberian research compound", region: "Northern Asia", x: 760, y: 90 }
+  "omega-red": { name: "Siberian research compound", region: "Northern Asia", x: 760, y: 90 },
+  "scarlet-witch": { name: "Wundagore highlands", region: "Eastern Europe", x: 548, y: 148 }
 };
 
 /* Well-known connections, written in original wording for the relationship web. */
@@ -694,7 +729,8 @@ window.XMEN_LINKS = [
   { a: "apocalypse", b: "storm", type: "rival", label: "He has tried to make her a Horseman" },
   { a: "sentinels", b: "professor-x", type: "rival", label: "Built to hunt his kind" },
   { a: "emma-frost", b: "cyclops", type: "rival", label: "Hellfire Club era opposition" },
-  { a: "gambit", b: "magneto", type: "complicated", label: "A past he does not discuss easily" }
+  { a: "gambit", b: "magneto", type: "complicated", label: "A past he does not discuss easily" },
+  { a: "scarlet-witch", b: "magneto", type: "family", label: "Father and daughter, in many tellings" }
 ];
 
 /* Subtle geo labels and fan-location markers for the stylised World Scan map
@@ -723,5 +759,6 @@ window.XMEN_PLACES = [
   { id: "genosha", name: "Genosha", x: 628, y: 318, tip: "A fictional island in the Indian Ocean, marked here as a fan location." },
   { id: "krakoa", name: "Krakoa", x: 52, y: 208, tip: "A living island in the Pacific, marked here as a fan location." },
   { id: "madripoor", name: "Madripoor", x: 792, y: 268, tip: "A fictional city-state in South-East Asia, marked here as a fan location." },
-  { id: "savage", name: "Savage Land", x: 250, y: 448, tip: "A hidden basin at the far south of the map, near the Antarctic ice." }
+  { id: "savage", name: "Savage Land", x: 250, y: 448, tip: "A hidden basin at the far south of the map, near the Antarctic ice." },
+  { id: "wundagore", name: "Wundagore", x: 548, y: 148, tip: "A fictional mountain in the east of Europe, marked here as a fan location." }
 ];

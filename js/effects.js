@@ -857,6 +857,57 @@
     });
   }
 
+
+  function hexChaos(stage) {
+    const { ctx, w, h } = makeCanvas(stage);
+    const cx = w / 2, cy = h / 2;
+    const t0 = performance.now();
+    const hexPath = (x, y, r) => {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 6 + (i / 6) * Math.PI * 2;
+        const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    };
+    loop((t) => {
+      const p = (t - t0) / 2000;
+      ctx.clearRect(0, 0, w, h);
+      if (p > 1) return false;
+      const fade = p < 0.7 ? 1 : 1 - (p - 0.7) / 0.3;
+      const mist = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(w, h) * 0.55);
+      mist.addColorStop(0, "rgba(227,38,47," + (0.22 * fade) + ")");
+      mist.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + p * 1.4;
+        const dist = 40 + p * 200 + (i % 3) * 16;
+        const x = cx + Math.cos(ang) * dist;
+        const y = cy + Math.sin(ang) * dist;
+        const r = 8 + (i % 4) * 4 + p * 8;
+        hexPath(x, y, r);
+        ctx.strokeStyle = "rgba(227,38,47," + (0.85 * fade) + ")";
+        ctx.fillStyle = "rgba(255,80,90," + (0.12 * fade) + ")";
+        ctx.lineWidth = 2;
+        ctx.shadowColor = "rgba(227,38,47,0.9)";
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+      // inner ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, 20 + p * 160, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,180,180," + (0.5 * fade) + ")";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      return p < 1;
+    });
+  }
+
   function generic(stage) {
     layer(stage, "fx-generic");
     const { ctx, w, h } = makeCanvas(stage);
@@ -896,6 +947,7 @@
     "scan-grid": scanGrid,
     "diamond-psi": diamondPsi,
     coils,
+    "hex-chaos": hexChaos,
     generic,
   };
 

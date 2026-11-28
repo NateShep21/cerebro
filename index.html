@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="css/features.css">
   <link rel="stylesheet" href="css/secrets.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/hexbroadcast.css">
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to archive</a>
@@ -71,19 +72,34 @@
   <!-- Hidden original emblem definition (bold X in a targeting circle — not the official Marvel logo) -->
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
+      <filter id="emblem-x-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="emblem-ring-glow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
       <symbol id="emblem-x" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
-        <circle cx="100" cy="100" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <g stroke="currentColor" stroke-width="2" stroke-linecap="square">
-          <line x1="100" y1="8" x2="100" y2="22"/>
-          <line x1="100" y1="178" x2="100" y2="192"/>
-          <line x1="8" y1="100" x2="22" y2="100"/>
-          <line x1="178" y1="100" x2="192" y2="100"/>
+        <g fill="none" stroke="currentColor" filter="url(#emblem-ring-glow)">
+          <circle cx="100" cy="100" r="92" stroke-width="2.2"/>
+          <circle cx="100" cy="100" r="82" stroke-width="1.1" opacity="0.7"/>
+          <circle cx="100" cy="100" r="6" stroke-width="1.4"/>
+          <g stroke-width="2" stroke-linecap="square">
+            <line x1="100" y1="8" x2="100" y2="22"/>
+            <line x1="100" y1="178" x2="100" y2="192"/>
+            <line x1="8" y1="100" x2="22" y2="100"/>
+            <line x1="178" y1="100" x2="192" y2="100"/>
+          </g>
         </g>
-        <g fill="currentColor">
-          <polygon points="46,32 70,32 100,86 130,32 154,32 112,100 154,168 130,168 100,114 70,168 46,168 88,100"/>
-        </g>
+        <polygon class="emblem-letter" fill="#e3262f" filter="url(#emblem-x-glow)" points="46,32 70,32 100,86 130,32 154,32 112,100 154,168 130,168 100,114 70,168 46,168 88,100"/>
       </symbol>
     </defs>
   </svg>
@@ -186,6 +202,11 @@
             <span class="hub-code">08</span>
             <span class="hub-label">Mutant Quiz</span>
             <span class="hub-sub">Which X-Man are you?</span>
+          </button>
+          <button type="button" class="hub-btn" data-view="hex">
+            <span class="hub-code">09</span>
+            <span class="hub-label">Hex Broadcast</span>
+            <span class="hub-sub">A sitcom-era signal, unofficial</span>
           </button>
           <button type="button" class="hub-btn hub-btn-secret" id="hub-classified" data-view="archive">
             <span class="hub-code">Ω</span>
@@ -431,6 +452,45 @@
       </section>
 
       <!-- CLASSIFIED ARCHIVE -->
+      <!-- HEX BROADCAST -->
+      <section id="view-hex" class="view view-feature" data-view="hex" hidden>
+        <div class="roster-head">
+          <h2 class="roster-title">Hex Broadcast</h2>
+          <p class="roster-count" id="hex-high">Best: 0</p>
+        </div>
+        <div id="hex-intro" class="feature-panel">
+          <p class="feature-lead">A fan-made journey through imagined sitcom decades, as a witch holds a neighbourhood signal together. Unofficial, and not affiliated with any television series. Fix the tears in the picture with hex bolts, and dodge the static. Keyboard: W and S or the arrow keys to move, Space to fire, Esc to pause. On a phone, use the left stick to move and Hex to fire.</p>
+          <button type="button" class="hub-search-btn" id="hex-start">Tune in</button>
+        </div>
+        <div id="hex-play" hidden>
+          <div class="hex-hud">
+            <span id="hex-era-label">The Parlour Hour</span>
+            <span>Score <strong id="hex-score">0</strong></span>
+            <span>Lives <strong id="hex-lives">3</strong></span>
+            <span>Best <strong id="hex-best">0</strong></span>
+            <button type="button" id="hex-pause" class="clear-btn">Pause</button>
+            <button type="button" id="hex-quit" class="clear-btn">Quit</button>
+          </div>
+          <div class="hex-progress" aria-label="Era progress"><span id="hex-progress-fill"></span></div>
+          <div class="hex-stage">
+            <canvas id="hex-canvas" width="960" height="540" aria-label="Hex Broadcast simulation"></canvas>
+            <div id="hex-touch" class="hex-touch" hidden>
+              <div class="stick stick-move" id="hex-stick-move" data-stick="move">
+                <div class="stick-base"><div class="stick-knob" id="hex-move-knob"></div></div>
+                <span class="stick-label">Move</span>
+              </div>
+              <button type="button" id="hex-fire" class="touch-fire">Hex</button>
+            </div>
+            <div id="hex-overlay" class="hex-overlay" hidden></div>
+            <div id="hex-titlecard" class="hex-titlecard" hidden>
+              <p class="hex-card-year" id="hex-card-year"></p>
+              <h3 id="hex-card-title"></h3>
+              <p id="hex-card-sub"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="view-archive" class="view view-feature" data-view="archive" hidden>
         <div class="roster-head">
           <h2 class="roster-title">Classified Archive</h2>
@@ -558,6 +618,7 @@
           <h4>Notable facts</h4>
           <ul id="file-facts" class="fact-list"></ul>
         </div>
+        <div id="file-extra" class="dossier-block file-extra" hidden></div>
       </div>
     </div>
   </div>
@@ -582,6 +643,7 @@
   <script src="js/audio.js"></script>
   <script src="js/app.js"></script>
   <script src="js/features.js"></script>
+  <script src="js/hexbroadcast.js"></script>
   <script src="js/secrets.js"></script>
   <script src="js/pwa.js"></script>
 </body>

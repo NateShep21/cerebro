@@ -9,6 +9,8 @@
   --cyan-glow: rgba(0, 229, 255, 0.45);
   --red: #ff4d4d;
   --red-glow: rgba(255, 60, 60, 0.4);
+  --logo-red: #e3262f;
+  --logo-red-glow: rgba(227, 38, 47, 0.55);
   --gold: #d4af37;
   --text: #e8f4ff;
   --muted: #8ba3b8;
@@ -116,8 +118,7 @@ select:focus-visible {
   width: min(70vw, 520px);
   height: min(70vw, 520px);
   color: var(--cyan);
-  opacity: 0.12;
-  filter: drop-shadow(0 0 24px var(--cyan-glow));
+  opacity: 0.18;
   pointer-events: none;
 }
 
@@ -282,8 +283,7 @@ select:focus-visible {
   height: min(58vmin, 460px);
   transform: translate(-50%, -50%);
   color: var(--cyan);
-  opacity: 0.16;
-  filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.4));
+  opacity: 0.22;
   animation: emblem-breathe 6s ease-in-out infinite;
 }
 
@@ -1107,6 +1107,24 @@ main {
   40% { opacity: 0.8; }
   100% { transform: scale(1.5); opacity: 0; }
 }
+
+
+/* Character file portraits (hex-clipped, same badge slot as initials) */
+.hex-badge.has-portrait {
+  overflow: hidden;
+  text-shadow: none;
+  background: #071018;
+}
+.hex-badge.has-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--portrait-pos, center 20%);
+  display: block;
+  pointer-events: none;
+}
+.file-extra { margin-top: 8px; }
+.file-extra[hidden] { display: none !important; }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 800px) {

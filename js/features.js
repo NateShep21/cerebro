@@ -27,7 +27,7 @@
     "claw-slash": "slash", "claw-heavy": "slash", agility: "shot", absorb: "ring",
     cards: "arc", bamf: "burst", phase: "shot", frost: "cone", fireworks: "burst",
     magnetic: "ring", shimmer: "shot", ancient: "beam", impact: "burst", helix: "shot",
-    "scan-grid": "beam", "diamond-psi": "ring", coils: "arc", generic: "shot",
+    "scan-grid": "beam", "diamond-psi": "ring", coils: "arc", "hex-chaos": "burst", generic: "shot",
   };
   const LINK_COL = { ally: "#5ad0ff", teammate: "#7fe0c8", rival: "#ff4d4d", family: "#d4af37", complicated: "#c264ff" };
 
@@ -54,9 +54,9 @@
     ]},
     { q: "In a fight you prefer…", a: [
       { t: "A precise, long-range strike.", s: { cyclops: 4, gambit: 1 } },
-      { t: "Turning the whole field to your advantage.", s: { storm: 4, iceman: 3, "jean-grey": 1 } },
+      { t: "Turning the whole field to your advantage.", s: { storm: 4, iceman: 3, "jean-grey": 1, "scarlet-witch": 3 } },
       { t: "Close quarters, fast and personal.", s: { wolverine: 4, nightcrawler: 2, rogue: 2 } },
-      { t: "The mind more than the fist.", s: { "professor-x": 4, "jean-grey": 2, "kitty-pryde": 1 } },
+      { t: "The mind more than the fist.", s: { "professor-x": 4, "jean-grey": 2, "kitty-pryde": 1, "scarlet-witch": 2 } },
     ]},
     { q: "Your friends would call you…", a: [
       { t: "The responsible one.", s: { cyclops: 3, beast: 2, "kitty-pryde": 2, "professor-x": 1 } },
@@ -93,6 +93,12 @@
       { t: "The weather itself.", s: { storm: 4, iceman: 2 } },
       { t: "A silent step through solid danger.", s: { "kitty-pryde": 3, nightcrawler: 3 } },
       { t: "Something you can charge, or a raw edge.", s: { gambit: 3, wolverine: 2, rogue: 2 } },
+    ]},
+    { q: "When the odds look impossible, you…", a: [
+      { t: "Change the odds themselves.", s: { "scarlet-witch": 4, "jean-grey": 2 } },
+      { t: "Rewrite the plan and hold the line.", s: { cyclops: 3, "professor-x": 2, storm: 1 } },
+      { t: "Trust a stubborn streak and go through it.", s: { wolverine: 3, rogue: 2 } },
+      { t: "Laugh, then invent a way out.", s: { gambit: 2, iceman: 2, jubilee: 2, nightcrawler: 1 } },
     ]},
   ];
 
@@ -132,13 +138,19 @@
     try { localStorage.setItem(CL_KEY, "1"); } catch (e) { /* ignore */ }
   }
 
+  function featureBadge(d) {
+    if (global.CerebroApp && global.CerebroApp.badgeHtml) return global.CerebroApp.badgeHtml(d);
+    return '<div class="hex-badge" aria-hidden="true"><span>' + escapeHtml(d.initials) + "</span></div>";
+  }
+
   function pickCard(d) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pick-card";
     btn.style.setProperty("--card-accent", d.accent || "#00e5ff");
     btn.dataset.id = d.id;
-    btn.innerHTML = '<div class="hex-badge" aria-hidden="true"><span>' + escapeHtml(d.initials) + "</span></div><div><strong>" + escapeHtml(d.codename) + "</strong><span>" + escapeHtml(d.realName) + "</span></div>";
+    const badge = (global.CerebroApp && global.CerebroApp.badgeHtml) ? global.CerebroApp.badgeHtml(d) : ('<div class="hex-badge" aria-hidden="true"><span>' + escapeHtml(d.initials) + "</span></div>");
+    btn.innerHTML = badge + "<div><strong>" + escapeHtml(d.codename) + "</strong><span>" + escapeHtml(d.realName) + "</span></div>";
     hookHover(btn);
     return btn;
   }
@@ -659,7 +671,7 @@
       if (team[i]) {
         const d = team[i];
         slot.style.setProperty("--card-accent", d.accent || "#00e5ff");
-        slot.innerHTML = '<div class="hex-badge"><span>' + escapeHtml(d.initials) + "</span></div><span>" + escapeHtml(d.codename) + "</span>";
+        slot.innerHTML = featureBadge(d) + "<span>" + escapeHtml(d.codename) + "</span>";
       } else {
         slot.textContent = "Slot " + (i + 1);
       }
@@ -859,7 +871,7 @@
 
   function paintMatch() {
     const fillSide = (el, d) => {
-      el.innerHTML = '<div class="hex-badge" style="--card-accent:' + (d.accent || "#00e5ff") + ';margin:0 auto"><span>' + escapeHtml(d.initials) + "</span></div><h3>" + escapeHtml(d.codename) + "</h3><p class='id-real'>" + escapeHtml(d.realName) + "</p>";
+      el.innerHTML = featureBadge(d) + "<h3>" + escapeHtml(d.codename) + "</h3><p class='id-real'>" + escapeHtml(d.realName) + "</p>";
     };
     fillSide($("match-left"), matchHero);
     fillSide($("match-right"), matchVillain);
@@ -1925,8 +1937,16 @@
     $("quiz-card").hidden = true;
     $("quiz-result").hidden = false;
     $("quiz-progress").textContent = "Result";
-    $("quiz-badge").style.setProperty("--card-accent", best.accent || "#00e5ff");
-    $("quiz-initials").textContent = best.initials;
+    const qb = $("quiz-badge");
+    qb.style.setProperty("--card-accent", best.accent || "#00e5ff");
+    if (best.portrait) {
+      qb.classList.add("has-portrait");
+      qb.style.setProperty("--portrait-pos", best.portraitPos || "center 20%");
+      qb.innerHTML = '<img src="' + best.portrait + '" alt="">';
+    } else {
+      qb.classList.remove("has-portrait");
+      qb.innerHTML = '<span id="quiz-initials">' + best.initials + "</span>";
+    }
     $("quiz-name").textContent = best.codename;
     $("quiz-real").textContent = best.realName;
     $("quiz-blurb").textContent = "Cerebro's reading of your answers lands closest to " + best.codename + ". " + best.bio.split(".")[0] + ".";
@@ -2018,6 +2038,7 @@
   function leave() {
     leaveDanger();
     leaveWeb();
+    if (global.CerebroHex) global.CerebroHex.leave();
     clearTimeout(matchTimer);
     current = null;
     const qfx = $("quiz-fx");
@@ -2033,6 +2054,7 @@
     if (name === "scan") openScan(opts && opts.query);
     if (name === "web") openWeb();
     if (name === "quiz") openQuiz();
+    if (name === "hex") { if (global.CerebroHex) global.CerebroHex.open(); }
     if (name === "archive") { if (global.CerebroSecrets) global.CerebroSecrets.openArchive(); }
     if (name === "classified") openClassified(opts || {});
   }

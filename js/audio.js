@@ -645,6 +645,66 @@
       noise(master, { type: "lowpass", freq: 400, q: 0.8, start: t, dur: 1.4, attack: 0.08, release: 0.6, gain: 0.05 });
       osc(master, { type: "sine", freq: 110, endFreq: 80, start: t, dur: 1.2, attack: 0.1, release: 0.5, gain: 0.04 });
       osc(master, { type: "sine", freq: 660, start: t + 0.3, dur: 0.6, attack: 0.05, release: 0.4, gain: 0.03 });
+    },
+    "hex-chaos": function (t) {
+      noise(sfxBus, { type: "bandpass", freq: 900, endFreq: 2400, q: 2, start: t, dur: 1.6, attack: 0.08, release: 0.5, gain: 0.06 });
+      osc(sfxBus, { type: "sine", freq: 196, endFreq: 392, start: t, dur: 0.9, attack: 0.05, release: 0.4, gain: 0.05 });
+      osc(sfxBus, { type: "triangle", freq: 311, endFreq: 247, start: t + 0.08, dur: 1.1, attack: 0.06, release: 0.5, gain: 0.04 });
+      osc(sfxBus, { type: "sine", freq: 523, endFreq: 784, start: t + 0.2, dur: 0.7, attack: 0.04, release: 0.35, gain: 0.035 });
+      [0.35, 0.55, 0.78, 1.05].forEach(function (off, i) {
+        osc(sfxBus, { type: "sine", freq: 880 - i * 70, endFreq: 440, start: t + off, dur: 0.18, attack: 0.01, release: 0.12, gain: 0.04 });
+      });
+    },
+    "hex-bolt": function (t) {
+      osc(sfxBus, { type: "sine", freq: 520, endFreq: 880, start: t, dur: 0.16, attack: 0.005, release: 0.1, gain: 0.05 });
+      osc(sfxBus, { type: "triangle", freq: 260, endFreq: 140, start: t, dur: 0.18, attack: 0.004, release: 0.1, gain: 0.04 });
+      noise(sfxBus, { type: "bandpass", freq: 2000, q: 5, start: t, dur: 0.1, attack: 0.002, release: 0.07, gain: 0.04 });
+    },
+    "hex-fix": function (t) {
+      osc(sfxBus, { type: "sine", freq: 392, endFreq: 784, start: t, dur: 0.28, attack: 0.01, release: 0.18, gain: 0.05 });
+      osc(sfxBus, { type: "sine", freq: 588, endFreq: 1174, start: t + 0.04, dur: 0.22, attack: 0.01, release: 0.14, gain: 0.03 });
+    },
+    "hex-hurt": function (t) {
+      noise(sfxBus, { type: "lowpass", freq: 500, start: t, dur: 0.28, attack: 0.005, release: 0.18, gain: 0.1 });
+      osc(sfxBus, { type: "sawtooth", freq: 140, endFreq: 50, start: t, dur: 0.3, attack: 0.005, release: 0.2, gain: 0.05 });
+    },
+    "hex-era-50": function (t) {
+      [261, 329, 392, 523].forEach(function (f, i) {
+        osc(master, { type: "triangle", freq: f, start: t + i * 0.22, dur: 0.28, attack: 0.02, release: 0.16, gain: 0.04 });
+      });
+      osc(master, { type: "sine", freq: 130, start: t, dur: 1.1, attack: 0.05, release: 0.4, gain: 0.03 });
+    },
+    "hex-era-60": function (t) {
+      [262, 330, 392, 330, 392, 523].forEach(function (f, i) {
+        osc(master, { type: "square", freq: f, start: t + i * 0.16, dur: 0.14, attack: 0.01, release: 0.08, gain: 0.025 });
+      });
+      osc(master, { type: "sine", freq: 98, start: t, dur: 1.1, attack: 0.04, release: 0.4, gain: 0.03 });
+    },
+    "hex-era-70": function (t) {
+      [174, 220, 261, 220].forEach(function (f, i) {
+        osc(master, { type: "sawtooth", freq: f, start: t + i * 0.28, dur: 0.3, attack: 0.03, release: 0.16, gain: 0.03 });
+      });
+      noise(master, { type: "lowpass", freq: 600, start: t, dur: 1.2, attack: 0.08, release: 0.4, gain: 0.02 });
+    },
+    "hex-era-80": function (t) {
+      [523, 659, 784, 1046, 784, 659].forEach(function (f, i) {
+        osc(master, { type: "square", freq: f, start: t + i * 0.12, dur: 0.12, attack: 0.005, release: 0.07, gain: 0.025 });
+      });
+      osc(master, { type: "sine", freq: 196, endFreq: 98, start: t, dur: 1.0, attack: 0.04, release: 0.4, gain: 0.03 });
+    },
+    "hex-era-90": function (t) {
+      [0, 0.3, 0.45, 0.75].forEach(function (off) {
+        noise(master, { type: "bandpass", freq: 200, q: 1.2, start: t + off, dur: 0.08, attack: 0.002, release: 0.05, gain: 0.05 });
+      });
+      [329, 392, 494].forEach(function (f, i) {
+        osc(master, { type: "triangle", freq: f, start: t + 0.1 + i * 0.22, dur: 0.2, attack: 0.01, release: 0.12, gain: 0.035 });
+      });
+    },
+    "hex-era-now": function (t) {
+      osc(master, { type: "sine", freq: 55, endFreq: 40, start: t, dur: 1.4, attack: 0.08, release: 0.6, gain: 0.05 });
+      noise(master, { type: "highpass", freq: 1800, start: t, dur: 0.8, attack: 0.04, release: 0.4, gain: 0.04 });
+      osc(master, { type: "sine", freq: 440, endFreq: 880, start: t + 0.3, dur: 0.7, attack: 0.05, release: 0.4, gain: 0.04 });
+      osc(master, { type: "sine", freq: 659, start: t + 0.7, dur: 0.5, attack: 0.04, release: 0.3, gain: 0.03 });
     }
   };
 
